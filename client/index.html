@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EventEase - Event Management Platform</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#14B8A6',
+                        secondary: '#0F766E',
+                        accent: '#06D6A0',
+                        darkBg: '#1F2937',
+                        cardBg: '#374151',
+                        lightGray: '#6B7280',
+                        success: '#10B981',
+                        warning: '#F59E0B'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-darkBg min-h-screen">
+    <header class="bg-gradient-to-r from-darkBg to-cardBg text-white shadow-xl border-b border-primary/20">
+        <div class="container mx-auto px-6 py-6">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-4">
+                    <div class="w-12 h-12 bg-gradient-to-br from-primary to-accent rounded-xl flex items-center justify-center shadow-lg">
+                        <span class="text-white font-bold text-xl">E</span>
+                    </div>
+                    <div>
+                        <h1 class="text-3xl font-bold text-white">EventEase</h1>
+                        <p class="text-primary text-sm font-medium">Event Management Platform</p>
+                    </div>
+                </div>
+                <div class="hidden md:flex items-center space-x-2">
+                    <div class="w-2 h-2 bg-success rounded-full animate-pulse"></div>
+                    <span class="text-lightGray text-sm">Live Dashboard</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-6 py-8">
+        <div class="bg-cardBg rounded-xl shadow-2xl p-8 mb-8 border border-gray-600/30">
+            <div class="flex items-center space-x-3 mb-6">
+                <div class="w-8 h-8 bg-primary rounded-lg flex items-center justify-center">
+                    <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.707A1 1 0 013 7V4z"></path>
+                    </svg>
+                </div>
+                <h2 class="text-2xl font-bold text-white">Filter Events</h2>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div>
+                    <label for="typeFilter" class="block text-sm font-medium text-gray-300 mb-3">Event Type</label>
+                    <select id="typeFilter" class="w-full px-4 py-3 bg-darkBg border border-gray-600 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary transition-all duration-200">
+                        <option value="">All Types</option>
+                        <option value="conference">Conference</option>
+                        <option value="wedding">Wedding</option>
+                        <option value="competition">Competition</option>
+                        <option value="corporate">Corporate</option>
+                        <option value="festival">Festival</option>
+                        <option value="launch">Launch</option>
+                        <option value="birthday">Birthday</option>
+                        <option value="exhibition">Exhibition</option>
+                        <option value="sports">Sports</option>
+                        <option value="charity">Charity</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="locationFilter" class="block text-sm font-medium text-gray-300 mb-3">Location</label>
+                    <select id="locationFilter" class="w-full px-4 py-3 bg-darkBg border border-gray-600 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary transition-all duration-200">
+                        <option value="">All Locations</option>
+                        <option value="Mumbai">Mumbai</option>
+                        <option value="Delhi">Delhi</option>
+                        <option value="Bangalore">Bangalore</option>
+                        <option value="Chennai">Chennai</option>
+                        <option value="Goa">Goa</option>
+                        <option value="Hyderabad">Hyderabad</option>
+                        <option value="Pune">Pune</option>
+                        <option value="Kolkata">Kolkata</option>
+                        <option value="Ahmedabad">Ahmedabad</option>
+                        <option value="Jaipur">Jaipur</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="publicFilter" class="block text-sm font-medium text-gray-300 mb-3">Access</label>
+                    <select id="publicFilter" class="w-full px-4 py-3 bg-darkBg border border-gray-600 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary transition-all duration-200">
+                        <option value="">All Events</option>
+                        <option value="true">Public Events</option>
+                        <option value="false">Private Events</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="statusFilter" class="block text-sm font-medium text-gray-300 mb-3">Status</label>
+                    <select id="statusFilter" class="w-full px-4 py-3 bg-darkBg border border-gray-600 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary transition-all duration-200">
+                        <option value="">All Status</option>
+                        <option value="upcoming">Upcoming</option>
+                        <option value="confirmed">Confirmed</option>
+                    </select>
+                </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-8">
+                <div>
+                    <label for="priceMin" class="block text-sm font-medium text-gray-300 mb-3">Min Price (₹)</label>
+                    <input type="number" id="priceMin" placeholder="0" class="w-full px-4 py-3 bg-darkBg border border-gray-600 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary transition-all duration-200">
+                </div>
+                <div>
+                    <label for="priceMax" class="block text-sm font-medium text-gray-300 mb-3">Max Price (₹)</label>
+                    <input type="number" id="priceMax" placeholder="5000" class="w-full px-4 py-3 bg-darkBg border border-gray-600 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary transition-all duration-200">
+                </div>
+                <div class="flex items-end">
+                    <button id="applyFilters" class="w-full bg-gradient-to-r from-primary to-accent hover:from-secondary hover:to-primary text-white font-semibold py-3 px-6 rounded-lg transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-cardBg shadow-lg hover:shadow-xl transform hover:-translate-y-0.5">
+                        <span class="flex items-center justify-center space-x-2">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                            </svg>
+                            <span>Apply Filters</span>
+                        </span>
+                    </button>
+                </div>
+            </div>
+            <div class="mt-6 flex items-center justify-between">
+                <button id="clearFilters" class="text-lightGray hover:text-primary font-medium text-sm transition-colors duration-200 flex items-center space-x-2">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+                    </svg>
+                    <span>Clear All Filters</span>
+                </button>
+                <div class="text-xs text-lightGray">
+                    Use filters to find your perfect event
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-cardBg rounded-xl shadow-2xl p-8 border border-gray-600/30">
+            <div class="flex items-center justify-between mb-8">
+                <div class="flex items-center space-x-3">
+                    <div class="w-8 h-8 bg-accent rounded-lg flex items-center justify-center">
+                        <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                        </svg>
+                    </div>
+                    <h2 class="text-2xl font-bold text-white">Events</h2>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <div class="bg-darkBg px-4 py-2 rounded-lg border border-gray-600">
+                        <span id="eventCount" class="text-sm text-primary font-medium">0 events found</span>
+                    </div>
+                    <button id="refreshData" class="bg-success hover:bg-green-600 text-white px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 flex items-center space-x-2 shadow-lg hover:shadow-xl">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+                        </svg>
+                        <span>Refresh</span>
+                    </button>
+                </div>
+            </div>
+            <div id="loading" class="hidden flex justify-center items-center py-12">
+                <div class="animate-spin rounded-full h-10 w-10 border-b-2 border-primary"></div>
+                <span class="ml-3 text-gray-300 font-medium">Loading events...</span>
+            </div>
+            <div id="error" class="hidden bg-red-900/30 border border-red-500/50 text-red-300 px-6 py-4 rounded-lg mb-6 flex items-center space-x-3">
+                <svg class="w-5 h-5 text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+                <span id="errorMessage"></span>
+            </div>
+            <div id="eventsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+            <div id="noEvents" class="hidden text-center py-16">
+                <div class="text-gray-400">
+                    <div class="w-20 h-20 bg-darkBg rounded-full flex items-center justify-center mx-auto mb-6 border border-gray-600">
+                        <svg class="h-10 w-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                        </svg>
+                    </div>
+                    <p class="text-xl font-semibold text-gray-300 mb-2">No events found</p>
+                    <p class="text-gray-400">Try adjusting your filters or check back later for new events.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-gradient-to-r from-darkBg to-cardBg text-white py-8 mt-16 border-t border-gray-600/30">
+        <div class="container mx-auto px-6">
+            <div class="flex items-center justify-center space-x-4">
+                <div class="w-8 h-8 bg-gradient-to-br from-primary to-accent rounded-lg flex items-center justify-center">
+                    <span class="text-white font-bold text-sm">E</span>
+                </div>
+                <p class="text-gray-300">&copy; 2024 <span class="text-primary font-semibold">EventEase</span>. All rights reserved.</p>
+            </div>
+            <div class="text-center mt-4">
+                <p class="text-xs text-gray-500">Powered by modern web technologies</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "name": "eventease-api",
+  "version": "1.0.0",
+  "description": "REST API for EventEase event management platform",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "author": "Your Name",
+  "license": "ISC"
+}
